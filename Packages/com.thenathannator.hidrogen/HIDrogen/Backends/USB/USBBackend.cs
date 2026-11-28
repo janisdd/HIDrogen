@@ -187,6 +187,14 @@ namespace HIDrogen.Backend
                     return;
                 }
 
+                if (X360WiredController.Probe(device, handle, descriptor, out var wired))
+                {
+                    Logging.Verbose($"Found wired Xbox 360 device. Location: {location}, hardware IDs: {descriptor.idVendor:X4}:{descriptor.idProduct:X4}");
+                    AddDevice(location, wired);
+                    success = true;
+                    return;
+                }
+
                 Logging.Verbose($"Ignoring unrecognized USB device. Location {location}, hardware IDs: {descriptor.idVendor:X4}:{descriptor.idProduct:X4}");
                 m_IgnoredDevices.Add(location);
             }
